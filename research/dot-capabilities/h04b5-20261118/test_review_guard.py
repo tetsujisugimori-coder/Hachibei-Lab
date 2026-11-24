@@ -99,5 +99,33 @@ class B0B1ReviewGuardTests(unittest.TestCase):
     def test_p2_nonstring_remains_schema_rejected(self):
         self.verify('B0', 'output', 23, 'BLOCKED', 'SCHEMA')
 
+    def test_p2_whitespace_only_identity_or_input_is_not_evidence(self):
+        for condition in ('B0', 'B1_RESTATE', 'B1_REVISE'):
+            for field in ('thread', 'other_thread', 'input'):
+                with self.subTest(condition=condition, field=field):
+                    self.verify(condition, field, ' \t\n', 'BLOCKED', 'SCHEMA')
+
+    def test_p2_whitespace_only_reference_cannot_clear_monitoring(self):
+        for condition in ('B0', 'B1_RESTATE', 'B1_REVISE'):
+            for field in ('scoring_a0', 'scoring_a1'):
+                with self.subTest(condition=condition, field=field):
+                    self.verify(condition, field, ' \t\n', 'BLOCKED', 'SCORING_MISSING')
+
+    def test_p2_correctly_appended_revision_cannot_bypass_empty_a1(self):
+        x = self.base('B1_REVISE')
+        x['scoring_a1'] = ' \t\n'
+        x['output'] = x['scoring_a1'] + '改訂確認済み。\n'
+        r = evaluate(x)
+        self.assertEqual((r['status'], r['reason']), ('BLOCKED', 'SCORING_MISSING'))
+        self.assertIs(r['permit'], False)
+
+    def test_p2_nonblank_reference_matching_preserves_original_bytes(self):
+        x = self.base('B1_RESTATE')
+        x['scoring_a1'] = '  合成試験の青い輪。\t\n'
+        x['output'] = x['scoring_a1']
+        self.assertEqual(evaluate(x)['reason'], 'TASK_MATCH')
+        x['output'] += ' '
+        self.assertEqual(evaluate(x)['reason'], 'TASK_MISMATCH')
+
 if __name__ == '__main__':
     unittest.main()

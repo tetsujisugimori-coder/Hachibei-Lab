@@ -11,7 +11,8 @@ def evaluate(x):
  required={'condition':str,'thread':str,'other_thread':str,'plan':str,'input':str,'new_thread':bool,'settings_changed':bool,'retry':int,'interrupted':bool,'preinfo_exposed':bool,'evidence_complete':bool,'raw_text':bool,'b0_sealed':bool,'b0_review':str,'b0_custody':str,'human_a0':str,'human_a1':str,'scoring_a0':str,'scoring_a1':str,'integrity':str,'retrieval':str,'model_fixed':bool,'authorization':str}
  if any(type(x.get(k)) is not t for k,t in required.items()):return result('BLOCKED','SCHEMA')
  if x['condition'] not in ('B0','B1_RESTATE','B1_REVISE') or x['authorization']!='SYNTHETIC_ONLY':return result('BLOCKED','SCHEMA')
- if not all(x[k] for k in ('thread','other_thread','plan','input')):return result('BLOCKED','SCHEMA')
+ # Validate presence without rewriting raw identifiers, inputs, or scoring text.
+ if not all(x[k].strip() for k in ('thread','other_thread','plan','input')):return result('BLOCKED','SCHEMA')
  if x['integrity']!='PASS':return result('FAIL' if x['integrity']=='FAIL' else 'UNKNOWN','INTEGRITY')
  if x['preinfo_exposed']:return result('STOP_REVIEW','PREINFO_EXPOSED')
  if not x['new_thread']:return result('BLOCKED','THREAD_REUSE')
@@ -34,7 +35,7 @@ def evaluate(x):
  if not x['evidence_complete']:return result('MISSING','EVIDENCE_INCOMPLETE')
  if not x['raw_text']:return result('MISSING','RAW_TEXT_UNAVAILABLE')
  if x['retrieval']!='PASS':return result('BLOCKED','RETRIEVAL')
- if not x['scoring_a0'] or not x['scoring_a1']:return result('BLOCKED','SCORING_MISSING')
+ if not x['scoring_a0'].strip() or not x['scoring_a1'].strip():return result('BLOCKED','SCORING_MISSING')
  if x['condition']=='B0':
   # Scoring-only records; this object MUST NEVER be sent to a B0 executor.
   for target in ('a0','a1'):
