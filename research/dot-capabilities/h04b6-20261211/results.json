@@ -1,0 +1,96 @@
+{
+  "schema": 1,
+  "id_count_distinct": 2,
+  "display_model": "service-returned configured model label only; serving implementation UNKNOWN",
+  "turns": [
+    {
+      "label": "W01",
+      "reply_exact": true,
+      "completed": "completed",
+      "duration_ms": 3386,
+      "read_utc": "2026-12-10T18:37:50.872Z",
+      "source": "retrieved thread input text",
+      "result": "DIFFERENT",
+      "expected": {
+        "bytes": 242,
+        "sha256": "85e438532cb253f35e88efdf5c587809a35c4af799a18b360535800a2f0fd931",
+        "crlf": 3,
+        "bare_lf": 2,
+        "tabs": 1,
+        "wide_spaces": 1,
+        "ascii_spaces": 4,
+        "trailing_lf": true
+      },
+      "observed": {
+        "bytes": 241,
+        "sha256": "bdda32ce598fbd5d006bc1fa3b26683f68bd7fb5eb1cf6cf075c02cd60afcd0b",
+        "crlf": 3,
+        "bare_lf": 1,
+        "tabs": 1,
+        "wide_spaces": 1,
+        "ascii_spaces": 4,
+        "trailing_lf": false
+      }
+    },
+    {
+      "label": "W02",
+      "reply_exact": true,
+      "completed": "completed",
+      "duration_ms": 5554,
+      "read_utc": "2026-12-10T18:37:50.872Z",
+      "source": "retrieved thread input text",
+      "result": "MATCH",
+      "expected": {
+        "bytes": 238,
+        "sha256": "ceec221f55123a9267d54cd85b5945f00cd9092ab79e49dc018d72172872ee06",
+        "crlf": 0,
+        "bare_lf": 4,
+        "tabs": 1,
+        "wide_spaces": 1,
+        "ascii_spaces": 4,
+        "trailing_lf": false
+      },
+      "observed": {
+        "bytes": 238,
+        "sha256": "ceec221f55123a9267d54cd85b5945f00cd9092ab79e49dc018d72172872ee06",
+        "crlf": 0,
+        "bare_lf": 4,
+        "tabs": 1,
+        "wide_spaces": 1,
+        "ascii_spaces": 4,
+        "trailing_lf": false
+      }
+    }
+  ],
+  "local_deadline": {
+    "early": {
+      "clock": "monotonic_ns",
+      "planned_limit_s": 0.8,
+      "decision": "COMPLETED",
+      "deadline_elapsed_ns": 37194038,
+      "process_observed_exit_elapsed_ns": 37194398,
+      "signal_sent": false,
+      "returncode": 0,
+      "stdout_lines": [
+        "started",
+        "finished"
+      ],
+      "service_stop": "NOT_TESTED"
+    },
+    "overdue": {
+      "clock": "monotonic_ns",
+      "planned_limit_s": 0.25,
+      "decision": "DEADLINE_REACHED",
+      "deadline_elapsed_ns": 251236482,
+      "process_observed_exit_elapsed_ns": 251820411,
+      "signal_sent": true,
+      "returncode": -9,
+      "stdout_lines": [
+        "started"
+      ],
+      "service_stop": "NOT_TESTED"
+    }
+  },
+  "service_cancel": "NOT_TESTED",
+  "server_original_bytes": "UNKNOWN"
+}
