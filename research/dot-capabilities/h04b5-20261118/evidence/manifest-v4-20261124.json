@@ -1,0 +1,221 @@
+{
+  "schema": "H04-B5-20261124-supplemental-v4",
+  "scope": "Relative to research/dot-capabilities/h04b5-20261118; effective 33 payloads; this supplement, prior manifests and README excluded. Previous manifests remain historical.",
+  "content_head": "c83b56c03cb40ea23daa64e64ca247dcf7b0f631",
+  "content_tree": "77ee749a54dec06953acf89be536c77651066e95",
+  "preceding_content_head": "88e10cb6db25499a3d048dcbf939ef8d1da41a10",
+  "preceding_registration_head": "2b1a7ab0bacb1de8f8c3696b09e61b8f0c3f4d77",
+  "preceding_manifest": {
+    "path": "evidence/manifest-v3-20261119.json",
+    "size": 6562,
+    "sha256": "bc43b70ff43860fcb3a290a42d65c9b0d4a36580eee70891c3a7a1a4f3e0db44",
+    "git_blob": "f5d8a8898bca15fa709b7ebbed7d40b4b2a96fd6"
+  },
+  "file_count": 33,
+  "changed_payloads": [
+    "GATES.md",
+    "RESULTS.md",
+    "check.py",
+    "test_review_guard.py"
+  ],
+  "files": [
+    {
+      "path": "archive.py",
+      "size": 1331,
+      "sha256": "56500782000028fd730f2c03eabebee5618b31028a05180da76b881120aeafa0",
+      "git_blob": "f2e52272caccf6b093005595e343136f601111e8"
+    },
+    {
+      "path": "cases.json",
+      "size": 46191,
+      "sha256": "a6db0e8f7d3b51eeadfb5546add4eca2a71fbb9ea1c8650fd03bdb3011c3a254",
+      "git_blob": "1bbb690138e3fe5062a26b4bbcd88542c1fd72d8"
+    },
+    {
+      "path": "check.py",
+      "size": 4971,
+      "sha256": "939c51fb403f485534174b0a1176977cb35af3789ec1908c483615e0f7059058",
+      "git_blob": "a6d1c8afc344bcf3d53bd83c162d90e1ccf25b78"
+    },
+    {
+      "path": "CUSTODY.md",
+      "size": 1654,
+      "sha256": "bc6a1f29dc866332c2dfc2807183a54c9533706e28f5eafcb40b6f5c45c34a6a",
+      "git_blob": "58deabcbac9a6f0ea95f1d25116b6f1cf8d2e726"
+    },
+    {
+      "path": "ENVIRONMENTS.md",
+      "size": 7464,
+      "sha256": "953c88e3f1ebde0128655034d58e7388e555b6bd8f0daaa607fff5dbe9263046",
+      "git_blob": "131de4c8c66269068a41f87c269f6b2776fd8d06"
+    },
+    {
+      "path": "EVIDENCE.md",
+      "size": 2648,
+      "sha256": "adc54bc28ae583824b69c5226881b00b5123ebbed829781e0ebbb1733ce53f29",
+      "git_blob": "91700283235a76e0573f435d96a7c89ebd05c5b9"
+    },
+    {
+      "path": "evidence/additional-oracle.json",
+      "size": 8698,
+      "sha256": "c05e597e733cd6e5686b39b4290d563e2ab26aecbed8b602d941fa7fa97ff0ec",
+      "git_blob": "960ae2799e0158963474232014677d6946a5efba"
+    },
+    {
+      "path": "evidence/additional-results.json",
+      "size": 13740,
+      "sha256": "0eec3df968405b2b2db8a32f074f7adf53b52d7d69cb8915cb88ad43d91c5dba",
+      "git_blob": "b601ab3b297b995623e5741df0cbf5bc4c1df1dc"
+    },
+    {
+      "path": "evidence/cases-original.json",
+      "size": 43745,
+      "sha256": "9a76a1336fce81b1cce2cf44f1f1e0dc3b01e7c963739aecd67fff403fb1e5ea",
+      "git_blob": "b31b8ddb3989b22f6553fdacbb4d9fff15a108a6"
+    },
+    {
+      "path": "evidence/check-before-review.py",
+      "size": 3949,
+      "sha256": "13bc8e45d71d896fd92b3cc298520de49c8a2298b8789fe40f97fcd0a35b5064",
+      "git_blob": "054015971cc6dec9d8380f37d6c51a02d8323900"
+    },
+    {
+      "path": "evidence/final-synthetic.json",
+      "size": 32188,
+      "sha256": "202f0911ee8f8426a928bc734220acba9456d96908a55c48d469fd3591c1c3d1",
+      "git_blob": "2d505b544faed49f9adf7616c192b32bfc9373c2"
+    },
+    {
+      "path": "evidence/first-synthetic.json",
+      "size": 32188,
+      "sha256": "625ec66c2db3778f02df2be480b92030cb33e8c7886bdcc794e5c13924be7252",
+      "git_blob": "dfb37a9f8fef75bf32983785355982bf07ee8cfb"
+    },
+    {
+      "path": "evidence/INITIAL-REVIEW.md",
+      "size": 2054,
+      "sha256": "5f778b3a3f998e23d8d6d71957983153ac0ee390ed05ec72d452ad281dd4e439",
+      "git_blob": "5ae49d394da986f920bb9e3dbef60449d5efe95d"
+    },
+    {
+      "path": "evidence/PREIMPLEMENTATION-EXPECTATIONS.json",
+      "size": 3644,
+      "sha256": "28c6ca36e0c8fc98665b04fb5b858b0ad17376cc63f3d6a227407f6dec834a6e",
+      "git_blob": "5105bf0dd4a366d35ea7d099cf5f981b6959991d"
+    },
+    {
+      "path": "evidence/recheck-additional-oracle.json",
+      "size": 1210,
+      "sha256": "10186e6bf791e5287e220fda002ef4b80100952807db714e988a66345e1b9a54",
+      "git_blob": "d158f17d6ac352bdbc3f6e12df4a3226e8679619"
+    },
+    {
+      "path": "evidence/recheck-existing35.json",
+      "size": 37260,
+      "sha256": "8440516e0055c82889176b7accd63bc7a69224f710f3f547e47d3f93afa59f32",
+      "git_blob": "82c0f8d9c2b1054ee31d91a26aabca016a1796e4"
+    },
+    {
+      "path": "evidence/recheck-results.json",
+      "size": 16667,
+      "sha256": "082f6be136641ab78ae73429e6faa4d822b21f5de9eda4e2e14b03faafb11c41",
+      "git_blob": "a37004ac5b3ef478bdca2ead722cc69c744e0ac6"
+    },
+    {
+      "path": "evidence/recheck-sequence_archive.json",
+      "size": 384,
+      "sha256": "6f496c7db637781f4fcb1b1b8501d2117578790991171f938c22066439576087",
+      "git_blob": "db553540d3b78915e6ebba2e85377337dee8e9a4"
+    },
+    {
+      "path": "evidence/regression.json",
+      "size": 4821,
+      "sha256": "b8976b635fa0cdd41c1a4f9450c1b1932a87018b22387ecdf25459b899a8c18f",
+      "git_blob": "921a014e66742c5a7afc5e75c47d50435707d52d"
+    },
+    {
+      "path": "GATES.md",
+      "size": 2030,
+      "sha256": "8a0ab37059d95e75618a2f3fb1b68eee731d86f777d393fc24247a48732ca9b7",
+      "git_blob": "9f05f8c02a45c00d2a5b1a56b2f26ac0a34b0df5"
+    },
+    {
+      "path": "HANDOFF.md",
+      "size": 1383,
+      "sha256": "1c0a9157388d6d5d349c1e64353401b9532a5c5c6d21c0d553933654b2517dc0",
+      "git_blob": "9e421d3f0e0b1463cbb748aef2d993d575df4324"
+    },
+    {
+      "path": "INDEPENDENT-REVIEW.md",
+      "size": 5039,
+      "sha256": "4e3bb5e6c1a46c5b7936255e6abde7c09113949bb8fce4dd3fa56801286c593e",
+      "git_blob": "b9075a0079f8c175885acee51594af12df07bada"
+    },
+    {
+      "path": "PLAN.md",
+      "size": 2076,
+      "sha256": "603270bcc75adf6fae7e928ec5ccdb829fe5cabdd55867126b64594fd565260b",
+      "git_blob": "24a52df30dc8b3e51bdc73c7c09b07611875d7b4"
+    },
+    {
+      "path": "preregistration.json",
+      "size": 484,
+      "sha256": "2e5de219cb310410f1e8ab7345983333c8c76abff71e5503eca1e2f8575fac88",
+      "git_blob": "959c40641ec9e8ba85b848ab499d648386c66b59"
+    },
+    {
+      "path": "PROCEDURE.md",
+      "size": 2755,
+      "sha256": "c20ab12b501fefceb764c7c9e280a03395c51e19ecc53271972ed4165a13215a",
+      "git_blob": "a9c5542c0287b1413c262f14c5ae5577380f6a59"
+    },
+    {
+      "path": "RESULTS.md",
+      "size": 3210,
+      "sha256": "74cb15e801addb5f859d91f615e888a999d4daa51985957434c0354062fd1fa4",
+      "git_blob": "79b08ddccfade5de71ddfbca2d304a04f5430378"
+    },
+    {
+      "path": "ROUTES.md",
+      "size": 5322,
+      "sha256": "1483b40c7e01af6a8290d5dfdc5d750a8079c4365df705734ab86e971e0e22b8",
+      "git_blob": "fb756a36525751cd5e182114899a1c34aa83d4fd"
+    },
+    {
+      "path": "run_cases.py",
+      "size": 1667,
+      "sha256": "0b4fc190e57d9267599a416209c94d131fcffe7bd3ad5efca6a8bf9a51d4efa1",
+      "git_blob": "e6c1f89840d1e51bfcec3d8fc74683044aafb2f5"
+    },
+    {
+      "path": "SCORING.md",
+      "size": 3097,
+      "sha256": "b0275ee53dfeb04b8736a123fbac77f6e9771bb447eda25cdefe8e4d006956ae",
+      "git_blob": "d4b6d14a0830c67360f03fa915c81d62ff09c91e"
+    },
+    {
+      "path": "sequence.py",
+      "size": 565,
+      "sha256": "db48fd566006e51be747ad766b5349935f6c563a540fa68933557e80f697d089",
+      "git_blob": "a64d4a0ca19bf2eeb3f32c7500cdcb344a239c4c"
+    },
+    {
+      "path": "test_archive.py",
+      "size": 1112,
+      "sha256": "b261d9369d9ce84f3351b99af5be17e7718d07a5623adc3dd5029eacb4c3cd9e",
+      "git_blob": "5545f599c5622c6c96a8b2f1aa1d58e20408a355"
+    },
+    {
+      "path": "test_review_guard.py",
+      "size": 6232,
+      "sha256": "7628b4e94155cfbbc67bf6c75c74cdcfed56f8c56461486fe09962c58042ac98",
+      "git_blob": "467fd3a71679e7e5c006bd7cacbb0b3f29f8e734"
+    },
+    {
+      "path": "test_sequence.py",
+      "size": 692,
+      "sha256": "32c46ca04ace4e0013088d7be477ef805053d3c7961ff2fdd0da7453e8319eae",
+      "git_blob": "2995ec5b72913697808363a752a79eeaad842c79"
+    }
+  ]
+}
