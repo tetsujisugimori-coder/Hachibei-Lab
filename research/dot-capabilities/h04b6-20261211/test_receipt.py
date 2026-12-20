@@ -18,7 +18,7 @@ class Test(unittest.TestCase):
         a=deadline(0.8,.01); b=deadline(.25,1)
         self.assertEqual(a["decision"],"COMPLETED")
         self.assertEqual(a["stdout_lines"],["started","finished"])
-        self.assertTrue(b["signal_sent"])
+        self.assertTrue(b["kill_call_returned"])
         self.assertEqual(b["stdout_lines"],["started"])
         self.assertEqual(b["service_stop"],"NOT_TESTED")
 
@@ -71,9 +71,9 @@ class DeadlineBoundary(unittest.TestCase):
         self.assertIsNone(r["process_observed_exit_elapsed_ns"])
         self.assertEqual(r["stderr"]["status"],"UNOBSERVED"); self.assertEqual(r["stdout"]["bytes"],8)
 
-    def test_poll_kill_race_no_false_signal(self):
+    def test_poll_kill_race_no_false_call_return(self):
         r,c,_=self.run_fixture([0,0,0,1_000_000_000,1_000_000_001,1_000_000_002],timeout=True,kill_race=True)
-        self.assertFalse(r["signal_sent"]); self.assertTrue(r["recovery_complete"])
+        self.assertFalse(r["kill_call_returned"]); self.assertTrue(r["recovery_complete"])
 
     def test_early_timeout_not_deadline(self):
         r,_,_=self.run_fixture([0,0,0,100_000_000,100_000_001,100_000_002],timeout=True)
@@ -90,3 +90,8 @@ class DeadlineBoundary(unittest.TestCase):
         self.assertEqual(r["stdout"]["bytes"],17)
         self.assertEqual(r["stderr"]["bytes"],0)
         self.assertEqual(r["stderr"]["status"],"OBSERVED")
+
+    def test_kill_return_does_not_prove_signal_delivery(self):
+        r,c,_=self.run_fixture([0,0,0,1_000_000_000,1_000_000_001,1_000_000_002],timeout=True)
+        self.assertTrue(r["kill_call_returned"]); self.assertEqual(r["returncode"],0)
+        self.assertNotIn("signal_sent",r); self.assertEqual(c.kill.call_count,1)

@@ -51,7 +51,7 @@ def deadline(limit: float, worker_seconds: float) -> dict:
     budget_ns = math.ceil(limit * 1_000_000_000)
     started = time.monotonic_ns()
     due = started + budget_ns
-    signal_sent = False
+    kill_call_returned = False
     stop_requested_ns = None
     exit_observed_ns = None
     returncode = None
@@ -98,7 +98,8 @@ def deadline(limit: float, worker_seconds: float) -> dict:
                 stop_requested_ns = time.monotonic_ns()
                 try:
                     child.kill()
-                    signal_sent = True
+                    # A normal return does not prove actual signal delivery.
+                    kill_call_returned = True
                 except ProcessLookupError:
                     # Child exited in the poll/kill race. Reap and observe separately.
                     pass
@@ -122,7 +123,7 @@ def deadline(limit: float, worker_seconds: float) -> dict:
             "decision": decision, "deadline_elapsed_ns": elapsed(decision_ns),
             "stop_requested_elapsed_ns": elapsed(stop_requested_ns),
             "process_observed_exit_elapsed_ns": elapsed(exit_observed_ns),
-            "signal_sent": signal_sent, "returncode": returncode,
+            "kill_call_returned": kill_call_returned, "returncode": returncode,
             "recovery_complete": recovery_complete,
             "output_status": "COLLECTED" if recovery_complete else
                              "PARTIAL_OR_UNOBSERVED",
